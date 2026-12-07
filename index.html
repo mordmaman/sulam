@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sulam · Chumash revision</title>
+<meta name="claude:search" content="A Chumash revision game for Bereshit 28 to 29:10: Yaakov's dream of the ladder and meeting Rachel at the well. Players climb a ladder by answering questions in six parts: translating pesukim, who said it to whom, who or what it is about, Rashi, other mefarshim, and what we learn and from where. It has a word-by-word learn mode, a story-ordering game, a mock test and an easy-read setting with dyslexia-friendly fonts.">
+<meta name="description" content="Chumash revision game: Bereshit 28 – 29:10">
+<meta name="theme-color" content="#2E3170">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* ---------- fonts (all OFL, stored in /fonts so the game works offline) ---------- */
+@font-face{font-family:SEn;src:url(fonts/en-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SEn;src:url(fonts/en-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SDys;src:url(fonts/dys-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SDys;src:url(fonts/dys-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SHeSerif;src:url(fonts/he-serif-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SHeSerif;src:url(fonts/he-serif-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SHeSans;src:url(fonts/he-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SHeSans;src:url(fonts/he-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SHeRound;src:url(fonts/he-round-400.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:SRashi;src:url(fonts/he-rashi-400.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --ink:#1E2340; --soft:#4A4F6E; --line:#D9D2BF; --card:#FFFDF7; --bg:#FBF4E2;
+  --indigo:#2E3170; --indigo2:#4B4FA8; --gold:#E3A21A; --gold2:#FFE7A8;
+  --ok:#1E7B4F; --okbg:#DDF3E6; --bad:#B03A2E; --badbg:#FBE3DF;
+  --en:SEn; --he:SHeSerif; --rashi:var(--he);
+  --fs:18px; --hes:1.45; --lh:1.55; --ls:0; --ws:0; --hews:0;
+}
+body.t-white{--bg:#F6F6F6;--card:#FFFFFF}
+body.t-blue{--bg:#E6EEF9;--card:#F7FAFF}
+body.t-green{--bg:#E5F2E1;--card:#F8FCF6}
+body.f-dys{--en:SDys}
+body.h-sans{--he:SHeSans}
+body.h-round{--he:SHeRound}
+body.rashi-script{--rashi:SRashi}
+body.sz-0{--fs:17px} body.sz-1{--fs:19px} body.sz-2{--fs:22px} body.sz-3{--fs:25px}
+body.wide{--lh:1.8;--ls:.02em;--ws:.08em;--hews:.2em;--hes:1.55}
+body.f-dys{--ls:0;--ws:.02em}
+body.f-dys.wide{--lh:1.75}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--en),var(--he),system-ui,sans-serif;
+  font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);word-spacing:var(--ws);
+  -webkit-tap-highlight-color:transparent;min-height:100vh}
+button{font:inherit;color:inherit;letter-spacing:inherit;word-spacing:inherit}
+.he,.hi{font-family:var(--he),var(--en),serif;direction:rtl;unicode-bidi:isolate;letter-spacing:0;word-spacing:var(--hews)}
+.hi{font-size:1.18em;line-height:1.2}
+.he{font-size:calc(var(--fs) * var(--hes));line-height:1.75}
+.rashi-he{font-family:var(--rashi),var(--he),serif;direction:rtl;letter-spacing:0;word-spacing:var(--hews);font-size:calc(var(--fs) * 1.25);line-height:1.8}
+.wrap{max-width:640px;margin:0 auto;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.25;margin:0}
+.muted{color:var(--soft)}
+.small{font-size:.85em}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+.top .title{flex:1;min-width:0}
+.top .title b{display:block;font-size:1.05em}
+.iconbtn{min-width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;cursor:pointer;padding:0 10px;font-weight:700}
+.iconbtn:active{transform:scale(.96)}
+
+/* home */
+.hero{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.hero svg{flex:none}
+.hero h1{font-size:1.7em;color:var(--indigo)}
+.hero .he{font-size:1.3em;line-height:1.3;color:var(--indigo2);display:inline-block}
+.pill{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--indigo2);background:var(--card);
+  border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;margin:4px 0 12px}
+.pill .sw{margin-left:auto}
+.sw{width:54px;height:32px;border-radius:16px;background:#C9C3B3;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0003}
+.sw.on{background:var(--ok)} .sw.on::after{left:25px}
+.cheer{background:var(--gold2);border-radius:16px;padding:12px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:flex-start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.navcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--card);
+  border:2px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.navcard:active{transform:scale(.99)}
+.navcard .ic{font-size:1.7em;width:44px;text-align:center;flex:none}
+.navcard .tx{flex:1;min-width:0}
+.navcard .tx .hi{display:block;font-size:1.15em;margin-bottom:2px;text-align:left;direction:rtl}
+.navcard .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em}
+.bar{height:10px;background:#E7E0CC;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#F4C350);border-radius:6px}
+.secthead{margin:20px 0 4px;font-size:1em;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.big{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.big .muted{color:#D7D8F5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .navcard{margin:0;flex-direction:column;text-align:center}
+
+/* ladder progress */
+.ladder{position:relative;height:34px;margin:4px 0 12px;display:flex;gap:0;align-items:stretch;
+  border-top:5px solid #8A6A3A;border-bottom:5px solid #8A6A3A;border-radius:3px;background:#F3E9CF}
+.ladder span{flex:1;border-right:6px solid #C8B48A;position:relative}
+.ladder span:last-child{border-right:none}
+.ladder span.on{background:linear-gradient(180deg,#FFE7A8,#F4C350)}
+.ladder .star{position:absolute;top:-17px;font-size:24px;transition:left .5s;transform:translateX(-50%)}
+
+/* question */
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:8px 0}
+.prompt{font-weight:700;margin:0 0 8px;display:flex;gap:8px;align-items:flex-start}
+.prompt .say{margin-left:auto}
+.quote{text-align:center;margin:6px 0 4px}
+.quote .he{font-size:calc(var(--fs) * var(--hes) * 1.15)}
+.ref{display:inline-block;font-size:.8em;background:#EEE7D3;border-radius:10px;padding:2px 10px;color:var(--soft)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{width:100%;min-height:58px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;
+  text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.opt.rtl{direction:rtl;text-align:right;justify-content:flex-start}
+.opt .mark{margin-left:auto;font-size:1.2em;flex:none}
+.opt.rtl .mark{margin-left:0;margin-right:auto}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;justify-content:center}
+.chip .em{font-size:1.6em}
+.chip.ok{border-color:var(--ok);background:var(--okbg)} .chip.bad{border-color:var(--bad);background:var(--badbg)}
+.step{margin-top:14px;font-weight:700}
+.feedback{border-radius:16px;padding:14px;margin-top:14px;border:2px solid}
+.feedback.ok{background:var(--okbg);border-color:#9FD5B8}
+.feedback.bad{background:#FFF3E6;border-color:#F0C9A0}
+.feedback h3{font-size:1.05em;margin-bottom:6px}
+.next{display:block;width:100%;min-height:58px;margin-top:14px;border:none;border-radius:16px;background:var(--indigo);color:#fff;font-weight:700;font-size:1.05em;cursor:pointer}
+.next:active{transform:scale(.99)}
+.ghost{background:transparent;color:var(--indigo);border:2px solid var(--indigo2)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.match .col{display:grid;gap:10px;align-content:start}
+.mbtn{min-height:62px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;cursor:pointer;text-align:left}
+.mbtn.he{text-align:right;font-size:calc(var(--fs) * 1.25);line-height:1.4}
+body.f-dys .mbtn:not(.he){font-size:.85em}
+body.f-dys .seg button{font-size:.8em}
+.mbtn.sel{border-color:var(--indigo2);box-shadow:0 0 0 3px #4B4FA855}
+.mbtn.done{border-color:var(--ok);background:var(--okbg);cursor:default}
+.mbtn.shake,.chip.shake,.story-item.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* pasuk + rashi blocks */
+.pasuk-full{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:8px 0;text-align:right}
+.pasuk-full .he{display:block}
+.hl{background:var(--gold2);border-radius:6px;padding:0 3px}
+.phr{display:block;width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:right}
+.phr .en{display:block;text-align:left;direction:ltr;color:var(--indigo);margin-top:4px;font-weight:700}
+.phr .en.hide{color:var(--soft);font-weight:400}
+.rcard{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--indigo2);border-radius:14px;padding:12px 14px;margin:10px 0}
+.rcard.mef{border-left-color:var(--gold)}
+.rcard .who{font-size:.85em;color:var(--soft);font-weight:700;margin-bottom:4px}
+.rcard .rashi-he,.rcard .he{display:block;text-align:right}
+.rcard .dh{font-weight:700}
+.rcard .means{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.tabs{display:flex;gap:8px;margin:6px 0 10px}
+.tab{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.tab.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.pbtn{min-height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:1.05em}
+.pbtn small{display:block;font-weight:400;color:var(--soft);font-size:.7em}
+.row{display:flex;gap:10px;align-items:center}
+.row > *{flex:1}
+
+/* end screen */
+.end{text-align:center;padding:10px 0}
+.end .stars{font-size:3em;letter-spacing:.1em}
+.review{text-align:left}
+
+/* story */
+.story-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;min-height:58px}
+.story-item .em{font-size:1.5em}
+.story-item.done{border-color:var(--ok);background:var(--okbg)}
+.story-item .n{margin-left:auto;font-weight:700;color:var(--ok)}
+
+/* settings sheet */
+#sheet{position:fixed;inset:0;background:#1E234066;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+#sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.set{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.set h3{font-size:1em;margin-bottom:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:84px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;padding:6px 8px;overflow-wrap:anywhere;font-size:.92em}
+.seg button.on{border-color:var(--indigo);background:#E9E9FA;font-weight:700}
+.toggle{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:6px 0;cursor:pointer;text-align:left}
+.toggle .sw{margin-left:auto}
+.sample{margin-top:8px;text-align:right}
+.danger{color:var(--bad);border-color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--indigo);color:#fff;padding:10px 16px;border-radius:12px;z-index:20}
+.fall{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+@media (prefers-reduced-motion: reduce){.fall{display:none}.ladder .star{transition:none}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body class="t-cream sz-1">
+<div id="app" class="wrap"></div>
+<div id="sheet" hidden></div>
+<script src="data.js"></script>
+<script src="heb.js"></script>
+<script>
+(function () {
+'use strict';
+var D = window.DATA;
+var KEY = 'sulam.v1';
+
+/* ================= saved state ================= */
+var DEFAULTS = { easy:false, en:'std', he:'serif', rashiScript:false, size:1, tint:'cream', wide:false,
+  trop:false, ashk:false, sound:true, mef:{ sforno:true, ramban:true, ibnezra:true } };
+var S = load();
+function load() {
+  var s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  s.set = Object.assign({}, DEFAULTS, s.set || {});
+  s.set.mef = Object.assign({}, DEFAULTS.mef, (s.set && s.set.mef) || {});
+  s.prog = s.prog || {};
+  s.best = s.best || {};
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ================= helpers ================= */
+var app = document.getElementById('app');
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pickN(a, n) { return shuffle(a).slice(0, n); }
+var HEBCHAR = /[֐-׿]/;
+// Wrap runs of Hebrew inside English text, so they get the Hebrew font and right-to-left order.
+function bidi(text) {
+  var out = '', i = 0, s = String(text);
+  var re = /[א-ת][֐-׿׳״"'\-]*(?:[ ](?:…[ ])?[א-ת][֐-׿׳״"'\-]*)*/g, m;
+  while ((m = re.exec(s))) { out += esc(s.slice(i, m.index)) + '<span class="hi" dir="rtl">' + esc(m[0]) + '</span>'; i = m.index + m[0].length; }
+  return out + esc(s.slice(i));
+}
+// Sephardi spellings are written in the data; this switches them when Ashkenazi is chosen.
+var ASHK = [['Beit HaMikdash','Beis HaMikdash'],['Beit El','Beis El'],['Betuel','Besuel'],['Machalat','Machalas'],
+  ['Nevayot','Nevayos'],['Avot','Avos'],['brachot','brachos'],['Shabbat','Shabbos'],['Shacharit','Shacharis'],
+  ['Arvit','Maariv'],['Bereshit','Bereishis'],['Rut','Rus'],['galut','galus'],['Akeidah','Akeida']];
+function sp(s) {
+  if (!S.set.ashk) return s;
+  ASHK.forEach(function (p) { s = s.split(p[0]).join(p[1]); });
+  return s;
+}
+function T(s) { return bidi(sp(s)); }       // English (with any Hebrew inside) → safe HTML
+function heNum(n) {
+  var ones = ['', 'א','ב','ג','ד','ה','ו','ז','ח','ט'], tens = ['', 'י','כ','ל'];
+  if (n === 15) return 'טו'; if (n === 16) return 'טז';
+  return tens[Math.floor(n / 10)] + ones[n % 10];
+}
+function refHe(r) { var p = r.split(':'); return heNum(+p[0]) + ', ' + heNum(+p[1]); }
+function refTag(r) { return '<span class="ref">' + esc(r) + ' · <span class="hi" dir="rtl">' + refHe(r) + '</span></span>'; }
+function rashiText(s) { return S.set.rashiScript ? HEB.noNikud(s) : s; }
+
+/* ================= speech ================= */
+var synth = window.speechSynthesis, voices = [];
+function loadVoices() { try { voices = synth ? synth.getVoices() : []; } catch (e) { voices = []; } }
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function voice(lang) {
+  return voices.filter(function (v) { return v.lang && v.lang.replace('_', '-').indexOf(lang) === 0; })[0];
+}
+function hasHebrewVoice() { return !!(voice('he') || voice('iw')); }
+function say(text, lang) {
+  if (!synth || !S.set.sound) return;
+  try {
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if (lang === 'he') {
+      u.voice = voice('he') || voice('iw') || null; u.lang = 'he-IL'; u.rate = 0.8;
+      u.text = text.replace(/ה׳/g, 'השם').replace(/שַׁ-דַּי/g, 'שַׁקַּי');
+    } else {
+      u.voice = voice('en-GB') || voice('en') || null; u.lang = 'en-GB'; u.rate = 0.92;
+      u.text = sp(text).replace(/[֐-׿][֐-׿\s"'\-…]*/g, ', ');
+    }
+    synth.speak(u);
+  } catch (e) {}
+}
+function sayBtn(text, lang) {
+  if (!synth || !S.set.sound) return '';
+  if (lang === 'he' && !hasHebrewVoice()) return '';
+  return '<button class="iconbtn say" data-say="' + esc(text) + '" data-lang="' + (lang || 'en') + '" aria-label="Read aloud">🔊</button>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-say]');
+  if (b) { e.stopPropagation(); say(b.getAttribute('data-say'), b.getAttribute('data-lang')); }
+}, true);
+
+/* ================= the text ================= */
+var PES = D.pesukim.map(function (p) {
+  var words = HEB.clean(p.t).split(' '), i = 0;
+  var phrases = p.s.map(function (x, k) {
+    var ph = { r: p.r, k: k, start: i, n: x[0], he: words.slice(i, i + x[0]).join(' '), en: x[1] };
+    i += x[0]; return ph;
+  });
+  return { r: p.r, words: words, trop: HEB.withTrop(p.t), phrases: phrases };
+});
+var PBY = {}; PES.forEach(function (p) { PBY[p.r] = p; });
+var RASHI = {}; D.rashi.forEach(function (r) { RASHI[r.id] = r; });
+var MEF = {}; D.mef.forEach(function (m) { MEF[m.id] = m; });
+function mefOn(who) { return !!S.set.mef[who]; }
+var WHO_KEY = { Sforno:'sforno', Ramban:'ramban', 'Ibn Ezra':'ibnezra' };
+
+// Show a pasuk with some words highlighted (by word index, or by matching a quote).
+function pasukHTML(r, from, n) {
+  var p = PBY[r]; if (!p) return '';
+  return p.words.map(function (w, i) {
+    return (from != null && i >= from && i < from + n) ? '<span class="hl">' + esc(w) + '</span>' : esc(w);
+  }).join(' ');
+}
+function findQuote(r, q) {
+  var p = PBY[r]; if (!p) return null;
+  var want = HEB.flat(q.split('…')[0]).split(' ');
+  var flat = [], tok = [];                       // flat word list, and which token each came from
+  p.words.forEach(function (w, t) { HEB.flat(w).split(' ').forEach(function (x) { flat.push(x); tok.push(t); }); });
+  for (var i = 0; i + want.length <= flat.length; i++) {
+    if (flat.slice(i, i + want.length).join(' ') === want.join(' ')) {
+      var a = tok[i], b = tok[i + want.length - 1];
+      return { from: a, n: b - a + 1 };
+    }
+  }
+  return null;
+}
+function phraseFor(r, from) {
+  var p = PBY[r]; if (!p) return null;
+  return p.phrases.filter(function (ph) { return from >= ph.start && from < ph.start + ph.n; })[0];
+}
+function pasukBlock(r, q) {
+  var f = q ? findQuote(r, q) : null;
+  return '<div class="pasuk-full"><div class="row" style="margin-bottom:4px">' + refTag(r) + '</div>' +
+    '<span class="he">' + pasukHTML(r, f && f.from, f && f.n) + '</span></div>';
+}
+function rashiCard(r) {
+  return '<div class="rcard"><div class="who">Rashi · ' + esc(r.r) + '</div>' +
+    '<span class="rashi-he"><span class="dh">' + esc(r.dh) + '.</span> ' + esc(rashiText(r.he)) + '</span>' +
+    '<div class="means">' + T(r.en) + '</div></div>';
+}
+function mefCard(m) {
+  var who = D.mefarshim[m.who];
+  return '<div class="rcard mef"><div class="who">' + esc(who.en) + ' · <span class="hi" dir="rtl">' + esc(who.he) + '</span> · ' + esc(m.r) + '</div>' +
+    '<span class="he" style="font-size:calc(var(--fs) * 1.2)"><b>' + esc(m.dh) + '</b> – ' + esc(m.he) + '</span>' +
+    '<div class="means">' + T(m.en) + '</div></div>';
+}
+
+/* ================= sections & items ================= */
+var SECTIONS = [
+  { k:'tr', he:'תרגום הפסוקים', en:'Translating the pesukim', ic:'📜' },
+  { k:'mi', he:'מי אמר למי', en:'Who said it to whom?', ic:'💬' },
+  { k:'al', he:'על מי או מה נאמר', en:'Who or what is it about?', ic:'🔍' },
+  { k:'ra', he:'תרגום והבנת רש״י', en:'Translating and understanding Rashi', ic:'📖' },
+  { k:'me', he:'תרגום והבנת מפרשים', en:'Translating and understanding mefarshim', ic:'📚' },
+  { k:'la', he:'מה למדנו ומאיפה', en:'What we learn, and from where', ic:'💡' },
+];
+var SEC = {}; SECTIONS.forEach(function (s) { SEC[s.k] = s; });
+
+function trItems() {
+  var seen = {}, out = [];
+  PES.forEach(function (p) {
+    p.phrases.forEach(function (ph) {
+      if (ph.n === 1 && /^וַיֹּאמ/.test(ph.he)) return;            // skip “and he said”
+      var key = HEB.flat(ph.he); if (seen[key]) return; seen[key] = 1;
+      out.push({ id: 'p:' + ph.r + ':' + ph.k, sec:'tr', kind:'phrase', he: ph.he, en: ph.en, r: ph.r, from: ph.start, n: ph.n });
+    });
+  });
+  D.words.forEach(function (w) {
+    var f = findQuote(w[2], w[0]);
+    out.push({ id: 'w:' + w[0], sec:'tr', kind:'word', he: w[0], en: w[1], r: w[2], from: f && f.from, n: f && f.n });
+  });
+  return out;
+}
+function laItems() {
+  var out = [];
+  D.lamadnu.forEach(function (l) {
+    if (WHO_KEY[l.who] && !mefOn(WHO_KEY[l.who])) return;
+    out.push({ id: l.id + 'a', sec:'la', dir:'a', l: l });
+    out.push({ id: l.id + 'b', sec:'la', dir:'b', l: l });
+  });
+  return out;
+}
+function items(sec) {
+  switch (sec) {
+    case 'tr': return trItems();
+    case 'mi': return D.miAmar.map(function (m) { return { id: m.id, sec:'mi', m: m }; });
+    case 'al': return D.alMi.map(function (a) { return { id: a.id, sec:'al', a: a }; });
+    case 'ra': return D.rashiQ.map(function (q) { return { id: q.id, sec:'ra', q: q }; });
+    case 'me': return D.mefQ.filter(function (q) { return mefOn(MEF[q.mef].who); }).map(function (q) { return { id: q.id, sec:'me', q: q }; });
+    case 'la': return laItems();
+  }
+  return [];
+}
+function box(id) { return (S.prog[id] && S.prog[id].b) || 0; }
+function mastery(sec) {
+  var it = items(sec); if (!it.length) return 0;
+  var m = it.filter(function (x) { return box(x.id) >= 2; }).length;
+  return Math.round(100 * m / it.length);
+}
+// Pick items that need practice most: new ones and ones got wrong come first.
+function choose(list, n) {
+  return list.map(function (x) {
+    var p = S.prog[x.id];
+    var w = p ? (4 - Math.min(p.b, 4)) * 2 : 7;
+    return { x: x, w: w + Math.random() * 3 };
+  }).sort(function (a, b) { return b.w - a.w; }).slice(0, n).map(function (o) { return o.x; });
+}
+function mark(id, result) {          // result: 'right' (first time), 'wrong', or 'retry' (right on a second go)
+  var p = S.prog[id] || { b: 0, n: 0, ok: 0 };
+  p.n++;
+  if (result === 'right') { p.ok++; p.b = Math.min(p.b + 1, 5); }
+  else if (result === 'wrong') p.b = 0;
+  S.prog[id] = p;
+}
+
+/* ================= building questions ================= */
+// Two answers count as the same if their English letters match, or (for Hebrew) their words match.
+function same(a, b) {
+  var x = a.toLowerCase().replace(/[^a-z]/g, ''), y = b.toLowerCase().replace(/[^a-z]/g, '');
+  if (x && y) return x === y;
+  return HEB.flat(a) === HEB.flat(b);
+}
+function distract(pool, item, get, n, extra) {
+  var used = [get(item)];
+  var cands = shuffle(pool.filter(function (x) { return x !== item && (!extra || extra(x)); }));
+  var out = [];
+  for (var i = 0; i < cands.length && out.length < n; i++) {
+    var v = get(cands[i]);
+    if (used.some(function (u) { return same(u, v); })) continue;
+    used.push(v); out.push(v);
+  }
+  return out;
+}
+function mc(o) {   // o: {item, prompt, quote, ref, right, wrong[], rtl, explain}
+  var opts = shuffle([o.right].concat(o.wrong)).map(function (t) { return { t: t, ok: t === o.right }; });
+  return { type:'mc', item: o.item, prompt: o.prompt, quote: o.quote, quoteSmall: o.quoteSmall, label: o.label, enQuote: o.enQuote, ref: o.ref, opts: opts, rtl: o.rtl, explain: o.explain, answer: o.right };
+}
+function buildQ(item, opt) {
+  opt = opt || {};
+  var pool, a, l;
+  switch (item.sec) {
+  case 'tr':
+    pool = TR_POOL || (TR_POOL = trItems());
+    var sameKind = function (x) { return x.kind === item.kind; };
+    var exp = function () {
+      return '<div class="card" style="margin:0 0 8px"><span class="hi" dir="rtl" style="font-size:1.3em">' + esc(item.he) + '</span><br><b>' + T(item.en) + '</b></div>' +
+        (item.r ? pasukBlock(item.r, item.he) : '');
+    };
+    if (opt.reverse) return mc({ item: item, prompt: 'Which Hebrew words mean:', quote: null, enQuote: item.en, ref: item.r,
+      right: item.he, wrong: distract(pool, item, function (x) { return x.he; }, 3, sameKind), rtl: true, explain: exp });
+    return mc({ item: item, prompt: item.kind === 'word' ? 'What does this word mean?' : 'What do these words mean?', quote: item.he, ref: item.r,
+      right: item.en, wrong: distract(pool, item, function (x) { return x.en; }, 3, sameKind), explain: exp });
+  case 'mi':
+    return { type:'who', item: item, m: item.m };
+  case 'al':
+    a = item.a;
+    var wrong = distract(D.alMi, a, function (x) { return x.a; }, 3, function (x) { return !(a.g && x.g === a.g) && !groupClash(a.a, x.a); });
+    return mc({ item: item, prompt: 'Who or what is this about?', quote: a.q, ref: a.r, right: a.a, wrong: wrong,
+      explain: function () { return '<p>' + T(a.note) + '</p>' + pasukBlock(a.r, a.q); } });
+  case 'ra':
+    var rq = item.q, rr = RASHI[rq.rashi], tm = /^Translate: (.*)$/.exec(rq.q);
+    return mc({ item: item, prompt: tm ? 'What do these words of Rashi mean?' : rq.q, quote: tm ? tm[1] : rr.dh, quoteSmall: !tm,
+      label: 'Rashi on <span class="hi" dir="rtl">' + esc(rr.dh) + '</span>', ref: rr.r, right: rq.o[0], wrong: rq.o.slice(1),
+      rtl: rq.o.every(function (t) { return HEBCHAR.test(t.charAt(0)); }),
+      explain: function () { return (rq.why ? '<p>' + T(rq.why) + '</p>' : '') + rashiCard(rr); } });
+  case 'me':
+    var mq = item.q, mm = MEF[mq.mef];
+    return mc({ item: item, prompt: mq.q, quote: mm.dh, quoteSmall: true, label: esc(D.mefarshim[mm.who].en) + ' on', ref: mm.r, right: mq.o[0], wrong: mq.o.slice(1),
+      explain: function () { return (mq.why ? '<p>' + T(mq.why) + '</p>' : '') + mefCard(mm); } });
+  case 'la':
+    l = item.l;
+    var lpool = D.lamadnu.filter(function (x) { return !(WHO_KEY[x.who] && !mefOn(WHO_KEY[x.who])) && !(l.g && x.g === l.g) && !overlap(x.src, l.src); });
+    var lexp = function () { return '<p><b>' + T(l.lesson) + '</b></p><p class="muted">From the words <span class="hi" dir="rtl">' + esc(l.src) + '</span> (' + esc(l.who === 'Pasuk' ? 'the pasuk itself' : l.who) + ')</p>' + pasukBlock(l.r, l.src); };
+    if (item.dir === 'a') return mc({ item: item, prompt: 'Which words in the Chumash teach us this?', enQuote: l.lesson, ref: null,
+      right: l.src, wrong: distract(lpool, l, function (x) { return x.src; }, 3), rtl: true, explain: lexp });
+    return mc({ item: item, prompt: 'What do we learn from these words?', quote: l.src, ref: l.r,
+      right: l.lesson, wrong: distract(lpool, l, function (x) { return x.lesson; }, 3), explain: lexp });
+  }
+}
+var TR_POOL = null;
+function overlap(a, b) { a = HEB.flat(a); b = HEB.flat(b); return a !== b && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0); }
+// answers that are too close to each other to be fair distractors
+var GROUPS = [['The stone','The stones','The stone on the well'],['The place (Beit El)','Beit El'],['Yaakov',"Yaakov's children (descendants)"]];
+function groupClash(x, y) { return GROUPS.some(function (g) { return g.indexOf(x) >= 0 && g.indexOf(y) >= 0; }); }
+
+/* ================= rounds ================= */
+var R = null;   // the round being played
+function startRound(sec, list) {
+  TR_POOL = null;
+  var qs = [];
+  if (list) {                                      // practising mistakes: one question per item
+    qs = list.map(function (x) { return buildQ(x); });
+  } else if (sec === 'tr') {
+    var all = items('tr'), mcs = choose(all, 8);
+    var rest = choose(all.filter(function (x) { return mcs.indexOf(x) < 0 && x.en.length <= 34 && x.he.length <= 30; }), 8);
+    var m = mcs.map(function (x, i) { return buildQ(x, { reverse: i % 3 === 2 }); });
+    qs = m.slice(0, 3);
+    if (rest.length >= 4) qs.push({ type:'match', items: rest.slice(0, 4) });
+    qs = qs.concat(m.slice(3, 6));
+    if (rest.length >= 8) qs.push({ type:'match', items: rest.slice(4, 8) });
+    qs = qs.concat(m.slice(6));
+  } else {
+    qs = choose(items(sec), 10).map(function (x) { return buildQ(x); });
+  }
+  if (!qs.length) { toast('Nothing to practise here — check “Mefarshim we learned” in settings.'); return home(); }
+  R = { sec: sec, qs: qs, i: 0, rungs: qs.length, climbed: 0, first: 0, wrong: [], exam: false };
+  showQ();
+}
+function startExam() {
+  TR_POOL = null;
+  var plan = [['tr',3],['mi',2],['al',2],['ra',2],['me',1],['la',2]];
+  var qs = [];
+  plan.forEach(function (p) {
+    var list = choose(items(p[0]), p[1]);
+    if (!list.length && p[0] === 'me') list = choose(items('ra'), 1);
+    list.forEach(function (x) { qs.push(buildQ(x)); });
+  });
+  R = { sec: 'exam', qs: qs, i: 0, rungs: qs.length, climbed: 0, first: 0, wrong: [], exam: true };
+  showQ();
+}
+function ladderHTML() {
+  var n = R.rungs, h = '';
+  for (var i = 0; i < n; i++) h += '<span class="' + (i < R.climbed ? 'on' : '') + '"></span>';
+  var pos = Math.max(0, Math.min(R.climbed, n));
+  return '<div class="ladder" aria-label="' + R.climbed + ' of ' + n + '">' + h +
+    '<div class="star" style="left:' + (pos === 0 ? 3 : (100 * (pos - 0.5) / n)) + '%">⭐</div></div>';
+}
+function topBar(title, sub) {
+  return '<div class="top"><button class="iconbtn" data-act="home" aria-label="Home">←</button>' +
+    '<div class="title"><b>' + title + '</b>' + (sub ? '<span class="muted small">' + sub + '</span>' : '') + '</div>' +
+    '<button class="iconbtn" data-act="settings" aria-label="Reading settings">Aa</button></div>';
+}
+function secTitle() {
+  if (R.exam) return 'Mock test';
+  if (R.sec === 'mix') return 'Practising mistakes';
+  var s = SEC[R.sec]; return '<span class="hi" dir="rtl">' + s.he + '</span>';
+}
+function showQ() {
+  if (R.i >= R.qs.length) return endRound();
+  var q = R.qs[R.i];
+  R.done = false; clearFx();
+  cur = function () { if (!R.done) showQ(); };
+  var h = topBar(secTitle(), 'Question ' + (R.i + 1) + ' of ' + R.qs.length) + ladderHTML();
+  if (q.type === 'mc') h += mcHTML(q);
+  else if (q.type === 'who') h += whoHTML(q);
+  else if (q.type === 'match') h += matchHTML(q);
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+  bindQ(q);
+}
+function quoteHTML(q) {
+  if (q.quote) return '<div class="quote">' + (q.label ? '<div class="muted small">' + q.label + '</div>' : '') + '<div class="he"' + (q.quoteSmall ? ' style="font-size:calc(var(--fs) * var(--hes))"' : '') + '>' + esc(q.quote) + '</div>' +
+    (q.ref ? refTag(q.ref) : '') + '</div>';
+  if (q.enQuote) return '<div class="quote card" style="margin:6px 0"><b>' + T(q.enQuote) + '</b></div>';
+  return '';
+}
+function mcHTML(q) {
+  var speak = q.prompt + ' ' + (q.enQuote || '') + '. ' + (q.rtl ? '' : q.opts.map(function (o, i) { return 'Option ' + (i + 1) + ': ' + o.t; }).join('. '));
+  var h = '<div class="qcard"><div class="prompt"><span>' + T(q.prompt) + '</span>' + sayBtn(speak) + '</div>' + quoteHTML(q);
+  if (q.quote && HEBCHAR.test(q.quote)) h += '<div style="text-align:center;margin-top:6px">' + sayBtn(q.quote, 'he') + '</div>';
+  h += '<div class="opts">' + q.opts.map(function (o, i) {
+    return '<button class="opt' + (q.rtl ? ' rtl he' : '') + '" data-i="' + i + '"' + (o.ok ? ' data-ok="1"' : '') + '>' +
+      (q.rtl ? '<span>' + esc(o.t) + '</span>' : '<span>' + T(o.t) + '</span>') + '<span class="mark"></span></button>';
+  }).join('') + '</div><div id="fb"></div></div>';
+  return h;
+}
+function feedback(right, html) {
+  var fb = document.getElementById('fb');
+  var praise = ['Well done!', 'Brilliant!', 'Yes — that\'s right!', 'Great remembering!', 'You know this!'];
+  var nudge = ['Not quite — here\'s the answer.', 'Good try! Have a look:', 'Nearly! This is the one:'];
+  fb.innerHTML = '<div class="feedback ' + (right ? 'ok' : 'bad') + '"><h3>' + (right ? '✅ ' + praise[Math.random() * praise.length | 0] : '💡 ' + nudge[Math.random() * nudge.length | 0]) + '</h3>' +
+    (html || '') + '</div><button class="next" id="next">' + (R.i + 1 >= R.qs.length ? 'Finish ⭐' : 'Next →') + '</button>';
+  document.getElementById('next').onclick = function () { R.i++; showQ(); };
+  setTimeout(function () { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+}
+function answered(q, right) {
+  var retry = !!q.retry;
+  R.done = true;
+  mark(q.item.id, right ? (retry ? 'retry' : 'right') : 'wrong');
+  if (right) { R.climbed++; if (!retry) R.first++; }
+  else {
+    if (!retry) R.wrong.push(q);
+    if (R.exam) R.climbed++;                         // in the mock test every answer moves you on
+    else if ((q.tries || 0) < 2) requeue(q.item, (q.tries || 0) + 1);   // try it again later in the round
+  }
+  save();
+  var lad = document.querySelector('.ladder'); if (lad) lad.outerHTML = ladderHTML();
+}
+function requeue(item, tries) {
+  var again = buildQ(item); again.retry = true; again.tries = tries;
+  R.qs.push(again);
+}
+function bindQ(q) {
+  if (q.type === 'mc') {
+    var btns = app.querySelectorAll('.opt');
+    btns.forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-i'), o = q.opts[i];
+        btns.forEach(function (x, k) { x.disabled = true;
+          if (q.opts[k].ok) { x.classList.add('ok'); x.querySelector('.mark').textContent = '✓'; }
+          else if (k === i) { x.classList.add('bad'); x.querySelector('.mark').textContent = '✗'; }
+          else x.classList.add('dim'); });
+        answered(q, o.ok);
+        feedback(o.ok, q.explain ? q.explain() : '');
+      };
+    });
+  } else if (q.type === 'who') bindWho(q);
+  else if (q.type === 'match') bindMatch(q);
+}
+
+/* ---- who said it to whom ---- */
+var SPEAKERS = ['yitzchak', 'yaakov', 'hashem', 'shepherds', 'esav', 'rachel'];
+function chipsHTML(list, step) {
+  return '<div class="chips" data-step="' + step + '">' + list.map(function (k) {
+    var p = D.people[k];
+    return '<button class="chip" data-k="' + k + '"><span class="em">' + p.icon + '</span><b>' + esc(sp(p.en)) + '</b><span class="hi" dir="rtl">' + esc(p.he) + '</span></button>';
+  }).join('') + '</div>';
+}
+function whoHTML(q) {
+  var m = q.m;
+  return '<div class="qcard"><div class="prompt"><span>Who said it, and to whom?</span>' + sayBtn('Who said it, and to whom?') + '</div>' +
+    '<div class="quote"><div class="he">' + esc(m.q) + '</div>' + refTag(m.r) + '</div>' +
+    '<div style="text-align:center;margin-top:6px">' + sayBtn(m.q, 'he') + '</div>' +
+    '<div class="step">1. Who said it?</div>' + chipsHTML(SPEAKERS, 1) + '<div id="step2"></div><div id="fb"></div></div>';
+}
+function bindWho(q) {
+  var m = q.m, gotFrom = null, firstOk = true;
+  function wire(step) {
+    app.querySelectorAll('.chips[data-step="' + step + '"] .chip').forEach(function (c) {
+      c.onclick = function () {
+        var k = c.getAttribute('data-k'), want = step === 1 ? m.from : m.to;
+        var all = app.querySelectorAll('.chips[data-step="' + step + '"] .chip');
+        all.forEach(function (x) { x.disabled = true; if (x.getAttribute('data-k') === want) x.classList.add('ok'); });
+        if (k !== want) { c.classList.add('bad'); firstOk = false; }
+        if (step === 1) {
+          gotFrom = want;
+          var listeners = ['yitzchak', 'yaakov', 'hashem', 'shepherds', 'rachel', 'himself'].filter(function (x) { return x !== gotFrom; });
+          document.getElementById('step2').innerHTML = '<div class="step">2. Who did ' + esc(sp(D.people[want].en)) + ' say it to?</div>' + chipsHTML(listeners, 2);
+          wire(2);
+          setTimeout(function () { document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+        } else {
+          answered(q, firstOk);
+          var line = '<p><b>' + esc(sp(D.people[m.from].en)) + ' → ' + esc(sp(D.people[m.to].en)) + '</b></p><p>' + T(m.note) + '</p>';
+          feedback(firstOk, line + pasukBlock(m.r, m.q));
+        }
+      };
+    });
+  }
+  wire(1);
+}
+
+/* ---- match up ---- */
+function matchHTML(q) {
+  var L = shuffle(q.items), Rr = shuffle(q.items);
+  return '<div class="qcard"><div class="prompt"><span>Match each Hebrew phrase to its meaning</span>' + sayBtn('Match each Hebrew phrase to its meaning. Tap one on each side.') + '</div>' +
+    '<p class="muted small" style="margin:0">Tap one on each side.</p>' +
+    '<div class="match"><div class="col">' + Rr.map(function (x) { return '<button class="mbtn" data-id="' + esc(x.id) + '" data-side="en">' + T(x.en) + '</button>'; }).join('') + '</div>' +
+    '<div class="col">' + L.map(function (x) { return '<button class="mbtn he" data-id="' + esc(x.id) + '" data-side="he">' + esc(x.he) + '</button>'; }).join('') + '</div></div>' +
+    '<div id="fb"></div></div>';
+}
+function bindMatch(q) {
+  var sel = null, done = 0, missed = {};
+  app.querySelectorAll('.mbtn').forEach(function (b) {
+    b.onclick = function () {
+      if (b.classList.contains('done')) return;
+      if (!sel || sel.getAttribute('data-side') === b.getAttribute('data-side')) {
+        if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return;
+      }
+      var a = sel; sel = null; a.classList.remove('sel');
+      if (a.getAttribute('data-id') === b.getAttribute('data-id')) {
+        a.classList.add('done'); b.classList.add('done'); done++;
+        if (done === q.items.length) {
+          var right = !Object.keys(missed).length;
+          R.done = true;
+          q.items.forEach(function (x) {
+            mark(x.id, missed[x.id] ? 'wrong' : 'right');
+            if (missed[x.id] && !R.exam) { R.wrong.push({ item: x }); requeue(x, 1); }
+          });
+          R.climbed++; if (right) R.first++;
+          save();
+          var lad = document.querySelector('.ladder'); if (lad) lad.outerHTML = ladderHTML();
+          feedback(right, right ? '<p>All four matched first time!</p>' : '<p>All matched. The ones you mixed up will come back so you can practise them.</p>' +
+            q.items.filter(function (x) { return missed[x.id]; }).map(function (x) { return '<p><span class="hi" dir="rtl">' + esc(x.he) + '</span> = <b>' + T(x.en) + '</b></p>'; }).join(''));
+        }
+      } else {
+        missed[a.getAttribute('data-id')] = 1; missed[b.getAttribute('data-id')] = 1;
+        [a, b].forEach(function (x) { x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake'); });
+      }
+    };
+  });
+}
+
+/* ---- end of a round ---- */
+function endRound() {
+  var total = R.rungs, firstRight = R.first;
+  var pct = R.exam ? Math.round(100 * firstRight / total) : Math.round(100 * firstRight / total);
+  var stars = pct >= 90 ? 3 : pct >= 65 ? 2 : 1;
+  var key = R.exam ? 'exam' : R.sec;
+  S.best[key] = Math.max(S.best[key] || 0, R.exam ? pct : stars); save();
+  cur = null;
+  var h = topBar(secTitle(), '') + '<div class="end">';
+  if (R.exam) {
+    h += '<div class="stars">' + '⭐'.repeat(stars) + '</div><h2>You scored ' + firstRight + ' out of ' + total + '</h2>' +
+      '<p class="muted">' + (pct >= 80 ? 'You really know this — amazing!' : pct >= 50 ? 'Good work! Look over the ones below, then try again.' : 'Every go makes it stronger. Look over the ones below.') + '</p>';
+  } else {
+    R.climbed = R.rungs;
+    h += '<div class="stars">' + '⭐'.repeat(stars) + '</div><h2>You reached the top of the ladder!</h2>' +
+      '<p class="muted">' + firstRight + ' of ' + total + ' right first time.</p>';
+  }
+  h += '</div>';
+  var wrongs = R.wrong.filter(function (q) { return q.type; });
+  if (R.exam && wrongs.length) {
+    h += '<h3 style="margin:14px 0 4px">To look over</h3><div class="review">' + wrongs.map(function (q) {
+      if (q.type === 'who') return '<div class="card"><span class="hi" dir="rtl">' + esc(q.m.q) + '</span><br><b>' + esc(sp(D.people[q.m.from].en)) + ' → ' + esc(sp(D.people[q.m.to].en)) + '</b></div>';
+      return '<div class="card">' + (q.quote ? '<span class="hi" dir="rtl">' + esc(q.quote) + '</span><br>' : '') + '<span class="muted small">' + T(q.prompt) + '</span><br><b>' +
+        (q.rtl ? '<span class="hi" dir="rtl">' + esc(q.answer) + '</span>' : T(q.answer)) + '</b></div>';
+    }).join('') + '</div>';
+  }
+  if (R.sec !== 'mix') h += '<button class="next" data-act="again">' + (R.exam ? 'Another mock test' : 'Climb again') + '</button>';
+  if (R.wrong.length) h += '<button class="next ghost" data-act="mistakes">Practise the ones I got wrong</button>';
+  h += '<button class="next ghost" data-act="home">Back home</button>';
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+  celebrate(stars);
+}
+function clearFx() { document.querySelectorAll('.fall').forEach(function (x) { x.remove(); }); }
+function celebrate(n) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (var i = 0; i < 10 + n * 6; i++) {
+    var s = document.createElement('div'); s.className = 'fall'; s.textContent = ['⭐', '✨', '🌟'][i % 3];
+    s.style.left = (Math.random() * 100) + 'vw'; s.style.animationDelay = (Math.random() * 1.2) + 's';
+    document.body.appendChild(s); setTimeout(function (x) { x.remove(); }.bind(null, s), 4000);
+  }
+}
+
+/* ================= learn ================= */
+var learnPerek = 28;
+function learnList() {
+  cur = learnList; clearFx();
+  var h = topBar('Learn the pesukim', 'Tap a pasuk') +
+    '<div class="tabs"><button class="tab' + (learnPerek === 28 ? ' on' : '') + '" data-perek="28">Perek <span class="hi" dir="rtl">כח</span></button>' +
+    '<button class="tab' + (learnPerek === 29 ? ' on' : '') + '" data-perek="29">Perek <span class="hi" dir="rtl">כט</span> (1–10)</button></div>' +
+    '<div class="plist">' + PES.filter(function (p) { return p.r.indexOf(learnPerek + ':') === 0; }).map(function (p) {
+      var n = +p.r.split(':')[1];
+      return '<button class="pbtn" data-pasuk="' + p.r + '"><span class="hi" dir="rtl">' + heNum(n) + '</span><small>' + n + '</small></button>';
+    }).join('') + '</div>' +
+    '<p class="muted small" style="margin-top:14px">Each pasuk has its words and their meaning, then Rashi and the other mefarshim on it. Cover the English and test yourself!</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-perek]').forEach(function (b) { b.onclick = function () { learnPerek = +b.getAttribute('data-perek'); learnList(); }; });
+  app.querySelectorAll('[data-pasuk]').forEach(function (b) { b.onclick = function () { learnPasuk(b.getAttribute('data-pasuk')); }; });
+}
+var revealAll = false;
+function learnPasuk(r) {
+  var idx = PES.findIndex(function (p) { return p.r === r; }), p = PES[idx];
+  var rashis = D.rashi.filter(function (x) { return x.r === r; });
+  var mefs = D.mef.filter(function (x) { return x.r === r && mefOn(x.who); });
+  cur = function () { learnPasuk(r); };
+  var h = topBar('Pasuk ' + r + ' · <span class="hi" dir="rtl">' + refHe(r) + '</span>', '') +
+    '<div class="pasuk-full"><div class="row" style="margin-bottom:4px"><span>' + refTag(r) + '</span><span style="text-align:left;flex:none">' + sayBtn(p.words.join(' '), 'he') + '</span></div>' +
+    '<span class="he">' + esc(S.set.trop ? p.trop : p.words.join(' ')) + '</span></div>' +
+    '<div class="row" style="margin:10px 0 0"><h3 style="flex:1">Word by word</h3>' +
+    '<button class="iconbtn" id="reveal" style="flex:none">' + (revealAll ? '🙈 Hide' : '👀 Show all') + '</button></div>' +
+    p.phrases.map(function (ph) {
+      return '<button class="phr"><span class="he">' + esc(ph.he) + '</span><span class="en' + (revealAll ? '' : ' hide') + '" data-en="' + esc(sp(ph.en)) + '">' +
+        (revealAll ? T(ph.en) : 'Tap to see the meaning') + '</span></button>';
+    }).join('');
+  if (rashis.length) h += '<h3 style="margin:16px 0 0">Rashi <span class="hi" dir="rtl">רש״י</span></h3>' + rashis.map(rashiCard).join('');
+  if (mefs.length) h += '<h3 style="margin:16px 0 0">Mefarshim <span class="hi" dir="rtl">מפרשים</span></h3>' + mefs.map(mefCard).join('');
+  h += '<div class="row" style="margin-top:16px">' +
+    (idx > 0 ? '<button class="next ghost" data-pasuk="' + PES[idx - 1].r + '">← ' + PES[idx - 1].r + '</button>' : '<span></span>') +
+    (idx < PES.length - 1 ? '<button class="next" data-pasuk="' + PES[idx + 1].r + '">' + PES[idx + 1].r + ' →</button>' : '<button class="next" data-act="home">Done ✓</button>') + '</div>';
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+  app.querySelectorAll('.phr').forEach(function (b) {
+    b.onclick = function () {
+      var e = b.querySelector('.en');
+      if (e.classList.contains('hide')) { e.classList.remove('hide'); e.innerHTML = bidi(e.getAttribute('data-en')); }
+      else { e.classList.add('hide'); e.textContent = 'Tap to see the meaning'; }
+    };
+  });
+  document.getElementById('reveal').onclick = function () { revealAll = !revealAll; learnPasuk(r); };
+  app.querySelectorAll('[data-pasuk]').forEach(function (b) { b.onclick = function () { learnPasuk(b.getAttribute('data-pasuk')); }; });
+  app.querySelectorAll('.top [data-act="home"]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); learnList(); }; });
+}
+
+/* ================= story in order ================= */
+function story() {
+  cur = null; clearFx();
+  var order = shuffle(D.story.map(function (s, i) { return i; })), next = 0, slips = 0;
+  function draw() {
+    var h = topBar('The story in order', 'Tap what happened first, then next…') +
+      '<p class="muted" style="margin:0 0 6px">Tap the events in the order they happen.</p>' +
+      order.map(function (i) {
+        var s = D.story[i], done = i < next;
+        return '<button class="story-item' + (done ? ' done' : '') + '" data-i="' + i + '"><span class="em">' + s.icon + '</span><span>' + T(s.t) + '</span>' +
+          (done ? '<span class="n">' + (i + 1) + '</span>' : '') + '</button>';
+      }).join('');
+    if (next >= D.story.length) {
+      var stars = slips === 0 ? 3 : slips <= 3 ? 2 : 1;
+      S.best.story = Math.max(S.best.story || 0, stars); save();
+      h += '<div class="end"><div class="stars">' + '⭐'.repeat(stars) + '</div><h2>You told the whole story!</h2></div>' +
+        '<button class="next" data-act="story">Play again</button><button class="next ghost" data-act="home">Back home</button>';
+      setTimeout(function () { celebrate(stars); }, 50);
+    }
+    app.innerHTML = h;
+    app.querySelectorAll('.story-item').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-i');
+        if (i < next) return;
+        if (i === next) { next++; draw(); }
+        else { slips++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+      };
+    });
+  }
+  draw();
+}
+
+/* ================= home ================= */
+var CHEERS = [
+  'You really are capable. Remind yourself what you DO know!',
+  'A little every day is better than a lot in one go.',
+  'Learn inside your Chumash — use this to practise what you\'ve learned.',
+  'Getting one wrong is how your brain learns it. It will come back so you can get it right.',
+];
+function home() {
+  R = null; cur = home; clearFx();
+  var h = '<div class="top" style="padding-bottom:0"><div class="title"></div><button class="iconbtn" data-act="settings" aria-label="Reading settings">Aa</button></div>' +
+    '<div class="hero">' + LOGO + '<div><h1>Sulam <span class="hi" dir="rtl">סֻלָּם</span></h1>' +
+    '<div class="muted">Chumash revision</div><div class="hi muted" dir="rtl" style="text-align:left;display:block">בְּרֵאשִׁית כ״ח – כ״ט, י׳</div></div></div>' +
+    '<button class="pill" data-act="easy"><span style="font-size:1.4em">🔤</span><span><b>Easy-read</b><br><span class="muted small">Dyslexia-friendly letters and spacing</span></span><span class="sw' + (S.set.easy ? ' on' : '') + '"></span></button>' +
+    '<div class="cheer"><span style="font-size:1.4em">💛</span><span>' + T(CHEERS[(new Date().getDate()) % CHEERS.length]) + '</span></div>' +
+    '<button class="navcard big" data-act="learn"><span class="ic">📖</span><span class="tx"><b>Learn the pesukim</b><br><span class="muted small">Word by word, with Rashi and mefarshim</span></span><span>→</span></button>' +
+    '<div class="secthead">The six parts of the test</div>' +
+    SECTIONS.map(function (s, i) {
+      var m = mastery(s.k);
+      return '<button class="navcard" data-sec="' + s.k + '"><span class="num">' + (i + 1) + '</span><span class="tx">' +
+        '<span class="hi" dir="rtl">' + s.he + '</span><span class="small">' + esc(s.en) + '</span>' +
+        '<span class="bar"><i style="width:' + m + '%"></i></span></span><span class="ic" style="width:auto">' + s.ic + '</span></button>';
+    }).join('') +
+    '<div class="secthead">Bonus</div><div class="grid2">' +
+    '<button class="navcard" data-act="story"><span class="ic">🧩</span><b>Story in order</b><span class="muted small">' + (S.best.story ? '⭐'.repeat(S.best.story) : 'Put the events in order') + '</span></button>' +
+    '<button class="navcard" data-act="exam"><span class="ic">📝</span><b>Mock test</b><span class="muted small">' + (S.best.exam != null ? 'Best: ' + S.best.exam + '%' : '12 questions from all six parts') + '</span></button></div>' +
+    '<p class="muted small" style="text-align:center;margin-top:18px">Progress is saved on this device. The bars fill as you get things right.</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { startRound(b.getAttribute('data-sec')); }; });
+}
+var LOGO = '<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2E3170"/>' +
+  '<g stroke="#E3A21A" stroke-width="4" stroke-linecap="round"><line x1="22" y1="56" x2="30" y2="12"/><line x1="42" y1="56" x2="50" y2="12"/>' +
+  '<line x1="24" y1="47" x2="44" y2="47"/><line x1="25.6" y1="38" x2="45.6" y2="38"/><line x1="27.2" y1="29" x2="47.2" y2="29"/><line x1="28.8" y1="20" x2="48.8" y2="20"/></g>' +
+  '<text x="14" y="20" font-size="13" fill="#FFE7A8">✦</text><text x="50" y="40" font-size="9" fill="#FFE7A8">✦</text></svg>';
+
+/* ================= settings ================= */
+function applySettings() {
+  var s = S.set, c = document.body.classList;
+  ['t-cream','t-white','t-blue','t-green','f-dys','h-sans','h-round','rashi-script','sz-0','sz-1','sz-2','sz-3','wide'].forEach(function (k) { c.remove(k); });
+  c.add('t-' + s.tint); c.add('sz-' + s.size);
+  if (s.en === 'dys') c.add('f-dys');
+  if (s.he === 'sans') c.add('h-sans'); if (s.he === 'round') c.add('h-round');
+  if (s.rashiScript) c.add('rashi-script');
+  if (s.wide) c.add('wide');
+}
+function setEasy(on) {
+  var s = S.set; s.easy = on;
+  if (on) { s.en = 'dys'; s.he = 'round'; s.wide = true; s.tint = 'cream'; }
+  else { s.en = 'std'; s.he = 'serif'; s.wide = false; s.size = 1; }
+  save(); applySettings();
+}
+function seg(key, opts) {
+  return '<div class="seg">' + opts.map(function (o) {
+    return '<button data-set="' + key + '" data-val="' + o[0] + '" class="' + (String(S.set[key]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>';
+  }).join('') + '</div>';
+}
+function tog(key, label, sub) {
+  return '<button class="toggle" data-tog="' + key + '"><span><b>' + label + '</b>' + (sub ? '<br><span class="muted small">' + sub + '</span>' : '') + '</span><span class="sw' + (S.set[key] ? ' on' : '') + '"></span></button>';
+}
+var confirmReset = false;
+function settings() {
+  var sh = document.getElementById('sheet');
+  var s = S.set;
+  sh.innerHTML = '<div class="panel" role="dialog" aria-label="Reading settings"><div class="row"><h2 style="flex:1">Reading settings</h2><button class="iconbtn" style="flex:none" data-close>✕</button></div>' +
+    '<div class="set">' + tog('easy', '🔤 Easy-read', 'Turns on all the dyslexia-friendly options below in one go') + '</div>' +
+    '<div class="set"><h3>English letters</h3>' + seg('en', [['std', 'Clear'], ['dys', '<span style="font-family:SDys">Open<br>Dyslexic</span>']]) + '</div>' +
+    '<div class="set"><h3>Hebrew letters</h3>' + seg('he', [['serif', '<span style="font-family:SHeSerif">חוּמָשׁ</span> Chumash'], ['sans', '<span style="font-family:SHeSans">פָּשׁוּט</span> Plain'], ['round', '<span style="font-family:SHeRound">עָגֹל</span> Round']]) +
+      '<div class="sample he">וַיֵּצֵא יַעֲקֹב מִבְּאֵר שָׁבַע וַיֵּלֶךְ חָרָנָה</div></div>' +
+    '<div class="set"><h3>Rashi letters</h3>' + seg('rashiScript', [['false', 'Square letters'], ['true', '<span style="font-family:SRashi">כתב רש״י</span> Rashi script']]) +
+      '<div class="sample rashi-he">' + esc(rashiText('לְשָׁמְרוֹ: שֶׁאִם יָדַעְתִּי, לֹא יָשַׁנְתִּי בְּמָקוֹם קָדוֹשׁ כָּזֶה')) + '</div></div>' +
+    '<div class="set"><h3>Text size</h3>' + seg('size', [[0, 'A'], [1, '<span style="font-size:1.15em">A</span>'], [2, '<span style="font-size:1.3em">A</span>'], [3, '<span style="font-size:1.5em">A</span>']]) + '</div>' +
+    '<div class="set"><h3>Background</h3>' + seg('tint', [['cream', '🟨 Cream'], ['white', '⬜ White'], ['blue', '🟦 Blue'], ['green', '🟩 Green']]) + '</div>' +
+    '<div class="set">' + tog('wide', 'Extra spacing', 'More space between letters, words and lines') +
+      tog('trop', 'Show trop (טעמים)', 'On the pesukim in “Learn”') +
+      tog('sound', '🔊 Read-aloud buttons', 'Reads questions out loud' + (synth ? '' : ' (not available on this device)')) +
+      tog('ashk', 'Ashkenazi spellings', 'Besuel, Beis El, Shabbos… instead of Betuel, Beit El, Shabbat') + '</div>' +
+    '<div class="set"><h3>Mefarshim we learned</h3><p class="muted small" style="margin:0 0 6px">Only ask about the ones in your book.</p>' +
+      Object.keys(D.mefarshim).map(function (k) {
+        var m = D.mefarshim[k];
+        return '<button class="toggle" data-mef="' + k + '"><span><b>' + esc(m.en) + '</b> <span class="hi" dir="rtl">' + esc(m.he) + '</span></span><span class="sw' + (s.mef[k] ? ' on' : '') + '"></span></button>';
+      }).join('') + '</div>' +
+    '<div class="set"><h3>Progress</h3><button class="next ghost danger" data-reset>' + (confirmReset ? 'Tap again to clear all progress' : 'Start again (clear progress)') + '</button></div>' +
+    '<button class="next" data-close>Done</button></div>';
+  sh.hidden = false;
+  sh.onclick = function (e) {
+    if (e.target === sh || e.target.closest('[data-close]')) { sh.hidden = true; confirmReset = false; rerender(); return; }
+    var b = e.target.closest('[data-set]');
+    if (b) { var k = b.getAttribute('data-set'), v = b.getAttribute('data-val');
+      S.set[k] = (k === 'size') ? +v : (v === 'true' ? true : v === 'false' ? false : v); save(); applySettings(); return settings(); }
+    b = e.target.closest('[data-tog]');
+    if (b) { var t = b.getAttribute('data-tog');
+      if (t === 'easy') setEasy(!S.set.easy); else { S.set[t] = !S.set[t]; save(); applySettings(); }
+      return settings(); }
+    b = e.target.closest('[data-mef]');
+    if (b) { var mk = b.getAttribute('data-mef'); S.set.mef[mk] = !S.set.mef[mk]; save(); return settings(); }
+    if (e.target.closest('[data-reset]')) {
+      if (!confirmReset) { confirmReset = true; return settings(); }
+      S.prog = {}; S.best = {}; save(); confirmReset = false; toast('Progress cleared'); return settings();
+    }
+  };
+}
+var cur = null;     // redraws the current screen after a settings change
+function rerender() { if (cur) cur(); }
+function toast(msg) {
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 2200);
+}
+
+/* ================= routing ================= */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]'); if (!b || e.defaultPrevented) return;
+  var a = b.getAttribute('data-act');
+  if (a === 'home') home();
+  else if (a === 'settings') settings();
+  else if (a === 'easy') { setEasy(!S.set.easy); home(); }
+  else if (a === 'learn') { R = null; learnList(); }
+  else if (a === 'story') { R = null; story(); }
+  else if (a === 'exam') startExam();
+  else if (a === 'again') { if (R.exam) startExam(); else if (R.sec === 'mix') home(); else startRound(R.sec); }
+  else if (a === 'mistakes') {
+    var its = [];
+    R.wrong.forEach(function (q) { (q.items || [q.item]).forEach(function (x) { if (x && its.indexOf(x) < 0) its.push(x); }); });
+    var sec = (R.exam || R.sec === 'mix') ? 'mix' : R.sec;
+    startRound(sec, its);
+  }
+});
+
+applySettings();
+home();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+window.__sulam = { S: S, items: items, PES: PES, R: function () { return R; } };
+})();
+</script>
+</body>
+</html>

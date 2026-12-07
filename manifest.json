@@ -1,0 +1,16 @@
+{
+  "name": "Sulam · Chumash revision",
+  "short_name": "Sulam",
+  "description": "Chumash revision game: Bereshit 28 – 29:10",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF4E2",
+  "theme_color": "#2E3170",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
